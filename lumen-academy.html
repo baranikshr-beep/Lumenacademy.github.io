@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Academy – Learn programming, design, AI and more</title>
+<meta name="description" content="Lumen Academy is an online learning platform with beginner-friendly courses in programming, design, video editing, marketing, AI, photography, web development and business.">
+<meta property="og:title" content="Lumen Academy – Learn new skills online">
+<meta property="og:description" content="Courses, video lessons, progress tracking and certificates for students and beginners.">
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#fff;--fg:#0f172a;--mut:#64748b;--card:#fff;--bd:#e2e8f0;--soft:#f3f5ff;--g:linear-gradient(135deg,#2563eb,#7c3aed);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--fg:#e8ecf8;--mut:#9aa6c4;--card:#131a30;--bd:#243052;--soft:#10172b}}
+:root[data-theme="dark"]{--bg:#0b1020;--fg:#e8ecf8;--mut:#9aa6c4;--card:#131a30;--bd:#243052;--soft:#10172b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px}
+.soft{background:var(--soft)}.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem 1.2rem;border-radius:12px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.pri{background:var(--g);color:#fff;border:0;box-shadow:0 8px 24px -8px #5b4bdb}
+.in{width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.tile{width:48px;height:48px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-size:24px}
+.chip{padding:.35rem .8rem;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--g);color:#fff;border-color:transparent}
+.hero{background:radial-gradient(60% 60% at 85% 10%,#7c3aed30,transparent),radial-gradient(50% 50% at 5% 0,#2563eb26,transparent)}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState:S,useEffect:E,useMemo:M}=React,h=htm.bind(React.createElement);
+const CATS=[['Programming','💻'],['Graphic Design','🎨'],['Video Editing','🎬'],['Digital Marketing','📈'],['Artificial Intelligence','🤖'],['Photography','📷'],['Web Development','🌐'],['Business & Entrepreneurship','🚀']];
+const LT=['Welcome and setup','Core ideas','Guided practice','Build a mini project','Review and next steps'];
+const SEED=[
+['Python for Absolute Beginners','Beginner',12,'Write real programs from day one: variables, loops, functions and small automation projects.'],
+['Visual Design Fundamentals','Beginner',8,'Learn layout, colour and type, then design a poster and a social post you are proud of.'],
+['Cut Your First Short Film','Beginner',9,'Edit footage, add sound and titles, and export a polished two-minute film.'],
+['Marketing Strategy in 30 Days','Intermediate',10,'Plan audiences, channels and a campaign calendar, then measure what works.'],
+['Machine Learning, Explained','Intermediate',14,'Understand how models learn, then train and evaluate your first classifier.'],
+['Photography: Light and Composition','Beginner',7,'Control exposure, find good light and frame photos with confidence.'],
+['Build Your First Website','Beginner',11,'HTML, CSS and a little JavaScript: ship a responsive site you can share.'],
+['From Idea to First Customer','Intermediate',6,'Validate an idea, price it, and land your first ten customers.']
+].map(([title,level,hrs,desc],k)=>({id:'s'+k,cat:CATS[k][0],icon:CATS[k][1],title,level,hrs,desc,lessons:LT.map(t=>({t,v:''}))}));
+const yt=u=>{const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m&&m[1]};
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cert=(n,t,d)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="800" height="560" fill="#fff"/><rect x="20" y="20" width="760" height="520" fill="none" stroke="url(#g)" stroke-width="8" rx="18"/><text x="400" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#64748b">Lumen Academy</text><text x="400" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="44" fill="#0f172a">Certificate of Completion</text><text x="400" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#64748b">This certifies that</text><text x="400" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#7c3aed">${esc(n)}</text><text x="400" y="375" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#64748b">has completed all lessons in</text><text x="400" y="425" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#0f172a">${esc(t)}</text><text x="400" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#64748b">${esc(d)}</text></svg>`;
+const pct=(c,p)=>Math.round(100*((p.done[c.id]||[]).length)/Math.max(1,c.lessons.length));
+const go=r=>{location.hash=r};
+const save=async(filename,data)=>{try{await (await claude.use('downloads')).save({filename,data})}catch{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+
+function Bar({v}){return h`<div className="bar"><i style=${{width:v+'%'}}/></div>`}
+function Card({c,p}){const en=p.enrolled.includes(c.id);return h`<a href=${'#course-'+c.id} className="card p-5 block no-underline text-inherit hover:shadow-xl transition pop" style=${{textDecoration:'none',color:'inherit'}}>
+<div className="flex gap-3 items-center mb-3"><div className="tile">${c.icon}</div><div><div className="mut text-sm">${c.cat}</div><div className="text-sm">${c.level} · ${c.hrs} hrs · ${c.lessons.length} lessons</div></div></div>
+<h3 className="text-xl mb-2">${c.title}</h3><p className="mut text-sm m-0 mb-3">${c.desc}</p>
+${en?h`<${Bar} v=${pct(c,p)}/>`:h`<span className="font-bold text-sm" style=${{color:'#7c3aed'}}>View course</span>`}</a>`}
+
+function Home({x}){const [s,setS]=S('');return h`<div>
+<section className="hero"><div className="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+<div><h1 className="text-5xl md:text-6xl font-extrabold">Learn a skill you can use this week.</h1>
+<p className="mut text-lg mt-5 max-w-lg">Short lessons, real projects and certificates for beginners in code, design, AI, marketing and more.</p>
+<form className="flex gap-2 mt-7 max-w-md" onSubmit=${e=>{e.preventDefault();x.setQ(s);go('courses')}}><input className="in" aria-label="Search courses" placeholder="Search courses, e.g. Python" value=${s} onChange=${e=>setS(e.target.value)}/><button className="btn pri">Search</button></form>
+<div className="mt-5"><a href="#account" className="btn pri" style=${{textDecoration:'none'}}>Get started free</a></div></div>
+<div className="card p-6 shadow-2xl"><div className="font-bold mb-4">Your learning week</div>
+${SEED.slice(0,3).map((c,i)=>h`<div key=${c.id} className="mb-4"><div className="flex justify-between text-sm mb-1"><span>${c.icon} ${c.title}</span><span className="mut">${[72,45,18][i]}%</span></div><${Bar} v=${[72,45,18][i]}/></div>`)}
+<div className="soft rounded-xl p-3 text-sm mut">Finish every lesson to earn a certificate you can download.</div></div></div></section>
+<section className="max-w-6xl mx-auto px-5 py-14"><h2 className="text-3xl mb-6">Browse by category</h2><div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+${CATS.map(([n,i])=>h`<button key=${n} className="card p-5 text-left cursor-pointer hover:shadow-lg transition" onClick=${()=>{x.setCat(n);go('courses')}}><div className="tile mb-3">${i}</div><b>${n}</b></button>`)}</div></section>
+<section className="soft"><div className="max-w-6xl mx-auto px-5 py-14"><h2 className="text-3xl mb-6">Popular courses</h2><div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">${x.courses.slice(0,4).map(c=>h`<${Card} key=${c.id} c=${c} p=${x.prog}/>`)}</div></div></section>
+<section className="max-w-6xl mx-auto px-5 py-14"><h2 className="text-3xl mb-6">What students say</h2><div className="grid md:grid-cols-3 gap-4">
+${[['Priya S.','I had never coded. Three weeks later I automated my spreadsheet.'],['Marcus T.','The short lessons fit around my classes. I finished two courses.'],['Aiko N.','The certificate helped me land my first design internship.']].map(([n,t])=>h`<div key=${n} className="card p-5"><p className="m-0 mb-3">“${t}”</p><b className="text-sm">${n}</b><div className="mut text-sm">Sample testimonial</div></div>`)}</div></section></div>`}
+
+function Courses({x}){const [lv,setLv]=S('');const list=x.courses.filter(c=>(!x.cat||c.cat===x.cat)&&(!lv||c.level===lv)&&(c.title+c.desc+c.cat).toLowerCase().includes(x.q.toLowerCase()));
+return h`<div className="max-w-6xl mx-auto px-5 py-10"><h1 className="text-4xl mb-5">Courses</h1>
+<div className="flex flex-col md:flex-row gap-3 mb-4"><input className="in" aria-label="Search courses" placeholder="Search courses" value=${x.q} onChange=${e=>x.setQ(e.target.value)}/><select className="in md:w-48" aria-label="Level" value=${lv} onChange=${e=>setLv(e.target.value)}><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<div className="flex flex-wrap gap-2 mb-6"><button className=${'chip '+(!x.cat?'on':'')} onClick=${()=>x.setCat('')}>All</button>${CATS.map(([n])=>h`<button key=${n} className=${'chip '+(x.cat===n?'on':'')} onClick=${()=>x.setCat(n)}>${n}</button>`)}</div>
+${list.length?h`<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">${list.map(c=>h`<${Card} key=${c.id} c=${c} p=${x.prog}/>`)}</div>`:h`<div className="card p-8 text-center mut">No courses match. Clear a filter or try another search.</div>`}</div>`}
+
+function Course({x,id}){const c=x.courses.find(k=>k.id===id);const [i,setI]=S(0);if(!c)return h`<div className="max-w-3xl mx-auto p-10">Course not found. <a href="#courses">Browse courses</a></div>`;
+const p=x.prog,done=p.done[c.id]||[],l=c.lessons[i]||c.lessons[0],vid=yt(l.v),en=p.enrolled.includes(c.id),v=pct(c,p);
+const toggle=()=>{if(!en)return x.toast('Enroll first to track progress');x.save({...p,done:{...p.done,[c.id]:done.includes(i)?done.filter(k=>k!==i):[...done,i]}})};
+const notes=async()=>{const t=`${c.title}\n${c.cat} · ${c.level}\n\n${c.desc}\n\n`+c.lessons.map((k,n)=>`${n+1}. ${k.t}`).join('\n');await save(c.title.replace(/\W+/g,'-')+'-notes.txt',new Blob([t],{type:'text/plain'}))};
+return h`<div className="max-w-6xl mx-auto px-5 py-10"><div className="mb-6"><div className="mut">${c.icon} ${c.cat} · ${c.level} · ${c.hrs} hrs</div><h1 className="text-4xl my-2">${c.title}</h1><p className="mut max-w-2xl m-0">${c.desc}</p></div>
+<div className="grid lg:grid-cols-3 gap-6"><div className="lg:col-span-2"><div className="card overflow-hidden">
+${vid?h`<iframe title=${l.t} className="w-full" style=${{aspectRatio:'16/9',border:0}} src=${'https://www.youtube.com/embed/'+vid} allowFullScreen/>`:h`<div className="p-8 soft"><div className="mut mb-2">Lesson ${i+1} of ${c.lessons.length}</div><h2 className="text-2xl mb-3">${l.t}</h2><p className="m-0">${l.v?'Open the lesson: '+l.v:`Read through the key ideas, then apply them to a small ${c.cat.toLowerCase()} project of your own. Mark the lesson complete when you finish.`}</p></div>`}
+<div className="p-4 flex flex-wrap gap-2 items-center justify-between"><b>${l.t}</b><div className="flex gap-2"><button className="btn" onClick=${()=>setI(Math.max(0,i-1))}>Previous</button><button className=${'btn '+(done.includes(i)?'':'pri')} onClick=${toggle}>${done.includes(i)?'Completed':'Mark complete'}</button><button className="btn" onClick=${()=>setI(Math.min(c.lessons.length-1,i+1))}>Next</button></div></div></div>
+<div className="card p-5 mt-5"><h3 className="text-xl mb-2">Study materials</h3><p className="mut text-sm mt-0">Download a lesson outline to study offline.</p><button className="btn" onClick=${notes}>Download notes (.txt)</button></div></div>
+<aside className="card p-5 h-fit"><div className="flex justify-between mb-2"><b>Progress</b><span>${v}%</span></div><${Bar} v=${v}/>
+${en?'':h`<button className="btn pri w-full mt-4" onClick=${()=>x.save({...p,enrolled:[...p.enrolled,c.id]})}>Enroll for free</button>`}
+<div className="mt-4 grid gap-2">${c.lessons.map((k,n)=>h`<button key=${n} className="chip text-left" style=${{borderRadius:12,background:n===i?'var(--soft)':'',fontWeight:n===i?700:400}} onClick=${()=>setI(n)}>${done.includes(n)?'✓':'○'} ${k.t}</button>`)}</div>
+${v===100?h`<a href="#dashboard" className="btn pri w-full mt-4" style=${{textDecoration:'none'}}>Get your certificate</a>`:''}</aside></div></div>`}
+
+function Dashboard({x}){const p=x.prog,mine=x.courses.filter(c=>p.enrolled.includes(c.id)),fin=mine.filter(c=>pct(c,p)===100);const name=p.name||x.me?.name||'Student';
+const dl=async c=>{await save('certificate-'+c.id+'.svg',new Blob([cert(name,c.title,new Date().toLocaleDateString())],{type:'image/svg+xml'}))};
+const lessons=Object.values(p.done).reduce((a,b)=>a+b.length,0);
+return h`<div className="max-w-6xl mx-auto px-5 py-10"><div className="flex items-center gap-4 mb-8"><div className="tile" style=${{width:64,height:64,color:'#fff',fontWeight:800}}>${name[0].toUpperCase()}</div><div><h1 className="text-3xl">Welcome back, ${name}</h1><div className="mut">${x.me?.email||'Progress is saved on this device until you sign in'}</div></div></div>
+<div className="grid grid-cols-3 gap-4 mb-8">${[['Enrolled',mine.length],['Lessons done',lessons],['Certificates',fin.length]].map(([a,b])=>h`<div key=${a} className="card p-5"><div className="text-3xl font-extrabold">${b}</div><div className="mut text-sm">${a}</div></div>`)}</div>
+<h2 className="text-2xl mb-4">My courses</h2>${mine.length?h`<div className="grid md:grid-cols-2 gap-4">${mine.map(c=>h`<${Card} key=${c.id} c=${c} p=${p}/>`)}</div>`:h`<div className="card p-8 text-center"><p className="mut mt-0">You haven't enrolled yet.</p><a href="#courses" className="btn pri" style=${{textDecoration:'none'}}>Find a course</a></div>`}
+<h2 className="text-2xl my-6">Certificates</h2>${fin.length?fin.map(c=>h`<div key=${c.id} className="card p-4 mb-3 flex justify-between items-center"><b>${c.title}</b><button className="btn pri" onClick=${()=>dl(c)}>Download</button></div>`):h`<p className="mut">Complete every lesson in a course to unlock its certificate.</p>`}</div>`}
+
+function Account({x}){const [n,setN]=S(x.prog.name||x.me?.name||'');return h`<div className="max-w-md mx-auto px-5 py-12"><h1 className="text-4xl mb-2">Your account</h1>
+<p className="mut">${x.uid?'You are signed in as '+(x.me?.email||x.me?.name)+'. Your progress syncs across devices.':'You are browsing as a guest. Progress is saved only in this browser. Open this page while signed in to claude.ai to sync it.'}</p>
+<form className="card p-5 grid gap-3" onSubmit=${e=>{e.preventDefault();x.save({...x.prog,name:n});x.toast('Profile saved');go('dashboard')}}><label>Display name<input className="in mt-1" required value=${n} onChange=${e=>setN(e.target.value)}/></label><button className="btn pri">${x.uid?'Save profile':'Create guest profile'}</button></form>
+<p className="mut text-sm mt-4">Forgot your password? Sign-in is handled by your claude.ai account, so reset it there.</p></div>`}
+
+function Contact({x}){const [f,setF]=S({name:'',email:'',msg:''});const set=k=>e=>setF({...f,[k]:e.target.value});
+const send=async e=>{e.preventDefault();try{if(!x.db)throw 0;await x.db.collection('messages').add({...f,at:Date.now()});setF({name:'',email:'',msg:''});x.toast('Message sent. We will reply by email.')}catch{x.toast('Could not send. Sign in and try again, or email us.')}};
+return h`<div className="max-w-4xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-8"><div><h1 className="text-4xl mb-3">Contact us</h1><p className="mut">Questions about a course or your certificate? Write to us.</p><p>Email: <a href="mailto:support@lumenacademy.example">support@lumenacademy.example</a></p><div className="flex gap-2">${[['YouTube','https://youtube.com'],['LinkedIn','https://linkedin.com'],['X','https://x.com']].map(([n,u])=>h`<a key=${n} className="chip" href=${u} target="_blank" rel="noopener">${n}</a>`)}</div></div>
+<form className="card p-5 grid gap-3" onSubmit=${send}><input className="in" required placeholder="Name" value=${f.name} onChange=${set('name')}/><input className="in" type="email" required placeholder="Email" value=${f.email} onChange=${set('email')}/><textarea className="in" rows="5" required placeholder="How can we help?" value=${f.msg} onChange=${set('msg')}/><button className="btn pri">Send message</button></form></div>`}
+
+function Admin({x}){const [f,setF]=S({title:'',cat:CATS[0][0],level:'Beginner',hrs:5,desc:'',ls:''});const [msgs,setM]=S([]);
+E(()=>{if(!x.db||!x.admin)return;return x.db.collection('messages').orderBy('at','desc').limit(20).onSnapshot(s=>setM(s.docs.map(d=>d.data())),()=>{})},[x.db,x.admin]);
+if(!x.admin)return h`<div className="max-w-xl mx-auto p-10"><h1 className="text-3xl mb-2">Admin</h1><p className="mut">Only the site owner can upload courses. Open this page in the owner's claude.ai account.</p></div>`;
+const add=async e=>{e.preventDefault();const lessons=f.ls.split('\n').filter(Boolean).map(r=>{const [t,v]=r.split('|');return {t:t.trim(),v:(v||'').trim()}});if(!lessons.length)return x.toast('Add at least one lesson');
+try{await x.db.collection('courses').add({title:f.title,cat:f.cat,icon:(CATS.find(c=>c[0]===f.cat)||['','📘'])[1],level:f.level,hrs:+f.hrs,desc:f.desc,lessons});setF({...f,title:'',desc:'',ls:''});x.toast('Course published')}catch{x.toast('Publishing failed. Check you are signed in as owner.')}};
+return h`<div className="max-w-5xl mx-auto px-5 py-10 grid md:grid-cols-2 gap-8"><div><h1 className="text-3xl mb-4">Upload a course</h1><form className="card p-5 grid gap-3" onSubmit=${add}>
+<input className="in" required placeholder="Course title" value=${f.title} onChange=${e=>setF({...f,title:e.target.value})}/>
+<select className="in" value=${f.cat} onChange=${e=>setF({...f,cat:e.target.value})}>${CATS.map(([n])=>h`<option key=${n}>${n}</option>`)}</select>
+<div className="grid grid-cols-2 gap-3"><select className="in" value=${f.level} onChange=${e=>setF({...f,level:e.target.value})}><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><input className="in" type="number" min="1" value=${f.hrs} onChange=${e=>setF({...f,hrs:e.target.value})}/></div>
+<textarea className="in" required rows="3" placeholder="Description" value=${f.desc} onChange=${e=>setF({...f,desc:e.target.value})}/>
+<textarea className="in" required rows="5" placeholder=${'One lesson per line:\nLesson title | YouTube link (optional)'} value=${f.ls} onChange=${e=>setF({...f,ls:e.target.value})}/>
+<button className="btn pri">Publish course</button></form>
+<h2 className="text-xl my-4">Uploaded courses</h2>${x.extra.length?x.extra.map(c=>h`<div key=${c.id} className="card p-3 mb-2 flex justify-between items-center"><span>${c.title}</span><button className="btn" onClick=${()=>x.db.doc('courses/'+c.id).delete().then(()=>x.toast('Course deleted'))}>Delete</button></div>`):h`<p className="mut">None yet.</p>`}</div>
+<div><h1 className="text-3xl mb-4">Messages</h1>${msgs.length?msgs.map((m,k)=>h`<div key=${k} className="card p-4 mb-3"><b>${m.name}</b> <span className="mut text-sm">${m.email}</span><p className="m-0 mt-1">${m.msg}</p></div>`):h`<p className="mut">No messages yet.</p>`}</div></div>`}
+
+function App(){
+const [route,setRoute]=S(location.hash.slice(1)||'home'),[dark,setDark]=S(()=>ls.get('theme',matchMedia('(prefers-color-scheme: dark)').matches)),[open,setOpen]=S(false);
+const [me,setMe]=S(null),[uid,setUid]=S(null),[admin,setAdmin]=S(false),[db,setDb]=S(null),[extra,setExtra]=S([]);
+const [prog,setProg]=S(()=>({enrolled:[],done:{},name:'',...ls.get('prog',{})})),[q,setQ]=S(''),[cat,setCat]=S(''),[tm,setTm]=S('');
+E(()=>{const f=()=>{setRoute(location.hash.slice(1)||'home');setOpen(false);scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+E(()=>{document.documentElement.dataset.theme=dark?'dark':'light';ls.set('theme',dark)},[dark]);
+E(()=>{let off;(async()=>{try{const c=window.claude;if(!c)return;const u=await c.use('user');let id=null;if(u){setMe(await u.me());id=await u.id();setUid(id);setAdmin(!!(await u.canEdit()))}
+const d=await c.use('db');if(!d)return;setDb(d);if(id){const s=await d.doc('data/users/'+id+'/progress').get();if(s.exists)setProg(p=>({...p,...s.data()}))}
+off=d.collection('courses').onSnapshot(s=>setExtra(s.docs.map(k=>({...k.data(),id:k.id}))),()=>{})}catch(e){}})();return()=>off&&off()},[]);
+const save=async n=>{setProg(n);ls.set('prog',n);if(db&&uid)try{await db.doc('data/users/'+uid+'/progress').set(n)}catch{}};
+const toast=m=>{setTm(m);setTimeout(()=>setTm(''),3000)};
+const courses=M(()=>[...SEED,...extra],[extra]);
+const x={courses,extra,prog,save,me,uid,admin,db,q,setQ,cat,setCat,toast};
+const links=[['home','Home'],['courses','Courses'],['dashboard','Dashboard'],['contact','Contact'],...(admin?[['admin','Admin']]:[])];
+const page=route.startsWith('course-')?h`<${Course} x=${x} id=${route.slice(7)}/>`:({courses:Courses,dashboard:Dashboard,account:Account,contact:Contact,admin:Admin}[route]?h`<${{courses:Courses,dashboard:Dashboard,account:Account,contact:Contact,admin:Admin}[route]} x=${x}/>`:h`<${Home} x=${x}/>`);
+return h`<div><header style=${{position:'sticky',top:'env(safe-area-inset-top,0px)',zIndex:50,background:'var(--bg)',borderBottom:'1px solid var(--bd)'}}><nav className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Main">
+<a href="#home" className="flex items-center gap-2 font-extrabold text-xl" style=${{textDecoration:'none',color:'inherit',fontFamily:'Bricolage Grotesque'}}><span className="tile" style=${{width:34,height:34,fontSize:18}}>💡</span>Lumen Academy</a>
+<div className=${(open?'flex':'hidden')+' md:flex flex-col md:flex-row absolute md:static left-0 right-0 top-16 p-4 md:p-0 gap-3 md:items-center'} style=${open?{background:'var(--bg)',borderBottom:'1px solid var(--bd)'}:{}}>
+${links.map(([r,t])=>h`<a key=${r} href=${'#'+r} style=${{textDecoration:'none',color:route===r?'#7c3aed':'inherit',fontWeight:route===r?700:500}}>${t}</a>`)}
+<button className="btn" aria-label="Toggle dark mode" onClick=${()=>setDark(!dark)}>${dark?'☀️':'🌙'}</button>
+<a href="#account" className="btn pri" style=${{textDecoration:'none'}}>${uid||prog.name?(prog.name||me?.name||'Account'):'Sign up'}</a></div>
+<button className="btn md:hidden" aria-label="Menu" aria-expanded=${open} onClick=${()=>setOpen(!open)}>☰</button></nav></header>
+<main>${page}</main>
+<footer className="soft mt-10"><div className="max-w-6xl mx-auto px-5 py-8 mut text-sm flex flex-wrap justify-between gap-3"><span>© 2026 Lumen Academy</span><span>Learn. Practice. Get certified.</span></div></footer>
+${tm?h`<div role="status" className="pop" style=${{position:'fixed',left:'50%',bottom:'calc(24px + env(safe-area-inset-bottom,0px))',transform:'translateX(-50%)',background:'#0f172a',color:'#fff',padding:'.7rem 1.2rem',borderRadius:12,zIndex:70}}>${tm}</div>`:''}</div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script>
+</body>
+</html>
